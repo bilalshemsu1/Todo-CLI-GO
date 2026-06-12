@@ -1,11 +1,11 @@
 package main
 
 import (
-	"fmt"
-	"todo-sqlite/database"
+	// "fmt"
+	"todo/database"
 )
 
 func main() {
 	database.Connect()
-	fmt.Println("connection done")
+
 }

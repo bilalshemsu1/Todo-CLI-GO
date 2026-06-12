@@ -11,7 +11,9 @@ var DB *sql.DB
 
 func Connect() {
 	var err error
+
 	DB, err = sql.Open("sqlite", "todo.db")
+
 	if err != nil {
 		log.Fatal("Error Connecting to database", err)
 	}
@@ -27,6 +29,7 @@ func createTable() {
 			);`
 
 	_, err := DB.Exec(query)
+	
 	if err != nil {
 		log.Fatal("Error creating table", err)
 	}

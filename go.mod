@@ -1,4 +1,4 @@
-module todo-sqlite
+module todo
 
 go 1.25.1
 
