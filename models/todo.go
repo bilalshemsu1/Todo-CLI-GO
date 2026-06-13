@@ -58,3 +58,29 @@ func DeleteTodo(id int) {
 
 	log.Println("Todo Deleted successfully:", id)
 }
+
+func ListTodos() []Todo {
+	query := "SELECT * FROM todos"
+	rows, err := database.DB.Query(query)
+
+	if err != nil {
+		log.Fatal("Error Getting todos:", err)
+	}
+
+	defer rows.Close()
+
+	todos := []Todo{}
+
+	for rows.Next() {
+		todo := Todo{}
+
+		err := rows.Scan(&todo.ID, &todo.Title, &todo.Done)
+		if err != nil {
+			log.Fatal("error scanning todo: ", err)
+		}
+
+		todos = append(todos, todo)
+	}
+
+	return todos
+}
