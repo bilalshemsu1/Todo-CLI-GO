@@ -13,7 +13,7 @@ var rootCmd = &cobra.Command{
 }
 
 var AddCmd = &cobra.Command{
-	Use:   "add",
+	Use:   "todo add",
 	Short: "Add a new todo",
 
 	Run: func(cmd *cobra.Command, args []string) {
@@ -23,7 +23,7 @@ var AddCmd = &cobra.Command{
 
 func Execute() {
 
-	// rootCmd.AddCmd.()
+	rootCmd.AddCommand(AddCmd)
 
 	if err := rootCmd.Execute(); err != nil {
 		fmt.Println(err)
